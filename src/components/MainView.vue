@@ -8,6 +8,7 @@ import { Play, Pause, Shuffle, ListPlus, Music, FolderPlus, Plus, Trash2, ArrowL
 import TopBar from "./TopBar.vue";
 import TrackTable from "./TrackTable.vue";
 import AddToPlaylistPopover from "./AddToPlaylistPopover.vue";
+import SettingsView from "./SettingsView.vue";
 import { useLibraryStore, type Track } from "../stores/library";
 import { useNavStore } from "../stores/navigation";
 import { usePlaylistStore } from "../stores/playlists";
@@ -36,9 +37,6 @@ function handleSortKey(e: KeyboardEvent) { if (e.key === "Escape") sortMenu.valu
 const sortMenuStyle = computed(() => sortAnchor.value ? { left: `${sortAnchor.value.getBoundingClientRect().left}px`, top: `${sortAnchor.value.getBoundingClientRect().bottom + 8}px` } : {});
 
 const error = ref("");
-const downloading = ref(false);
-const ytUrl = ref("");
-const showImport = ref(false);
 const showNewPlaylist = ref(false);
 const newPlaylistName = ref("");
 
@@ -137,21 +135,6 @@ async function chooseFolder() {
   }
 }
 
-async function download() {
-  if (!ytUrl.value || !library.folder) return;
-  downloading.value = true;
-  error.value = "";
-  try {
-    await invoke("download_youtube", { url: ytUrl.value, folder: library.folder });
-    ytUrl.value = "";
-    showImport.value = false;
-    await refresh();
-  } catch (e) {
-    error.value = e instanceof Error ? e.message : String(e);
-  } finally {
-    downloading.value = false;
-  }
-}
 
 async function createPlaylist() {
   if (!newPlaylistName.value.trim()) return;
@@ -191,12 +174,15 @@ onMounted(() => {
       :has-folder="!!library.folder"
       :folder-name="folderDisplayName"
       @choose-folder="chooseFolder"
-      @import="showImport = true"
+      @refresh="refresh"
     />
 
     <div ref="mainScroll" class="main-scroll" @scroll.passive="handleScroll">
       <div class="content">
-        <template v-if="nav.view === 'nowplaying'">
+        <template v-if="nav.view === 'settings'">
+          <SettingsView @choose-folder="chooseFolder" @refresh="refresh" />
+        </template>
+        <template v-else-if="nav.view === 'nowplaying'">
           <div class="np-page">
             <button class="back-link" @click="nav.back()"><ArrowLeft :size="16"/> Back</button>
             <section v-if="player.current" class="np-profile">
@@ -357,21 +343,7 @@ onMounted(() => {
       </div>
     </div>
 
-    <!-- Import Dialog -->
-    <div v-if="showImport" class="modal-overlay" @click.self="showImport = false">
-      <div class="modal neu-card">
-        <h3>Import from YouTube</h3>
-        <input v-model="ytUrl" class="neu-input" placeholder="Paste YouTube link" />
-        <p v-if="error" class="modal-error">{{ error }}</p>
-        <div class="modal-actions">
-          <button class="neu-button" @click="showImport = false">Cancel</button>
-          <button class="neu-button primary" :disabled="downloading" @click="download">
-            <span v-if="downloading" class="loading-spinner" aria-hidden="true"></span>
-            {{ downloading ? 'Preparing downloader...' : 'Import' }}
-          </button>
-        </div>
-      </div>
-    </div>
+
 
     <!-- New Playlist Dialog -->
     <div v-if="showNewPlaylist" class="modal-overlay" @click.self="showNewPlaylist = false">

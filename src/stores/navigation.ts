@@ -1,6 +1,6 @@
 import { defineStore } from "pinia";
 
-export type View = "songs" | "artists" | "albums" | "playlists" | "artist-detail" | "album-detail" | "playlist-detail" | "nowplaying";
+export type View = "songs" | "artists" | "albums" | "playlists" | "artist-detail" | "album-detail" | "playlist-detail" | "nowplaying" | "settings";
 
 interface NavEntry { view: View; param?: string }
 
