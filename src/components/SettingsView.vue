@@ -29,23 +29,23 @@ watch(() => nav.view, (view) => {
   <div class="settings-page">
     <div class="settings-inner">
       <div class="header-row">
-        <button class="back-link" @click="nav.back()"><ArrowLeft :size="16"/> Kembali</button>
+        <button class="back-link" @click="nav.back()"><ArrowLeft :size="16"/> Back</button>
       </div>
-      <h1 tabindex="-1" ref="headingRef" class="settings-title">Pengaturan</h1>
+      <h1 tabindex="-1" ref="headingRef" class="settings-title">Settings</h1>
 
       <section class="card neu-card">
-        <h2>Folder musik</h2>
+        <h2>Music folder</h2>
         <div class="folder-content">
           <div class="folder-info">
-            <span class="path" :title="library.folder || ''">{{ library.folder ? library.folder : 'Belum ada folder musik' }}</span>
-            <small v-if="library.folder">{{ library.tracks.length }} lagu</small>
+            <span class="path" :title="library.folder || ''">{{ library.folder ? library.folder : 'No music folder selected' }}</span>
+            <small v-if="library.folder">{{ library.tracks.length }} songs</small>
           </div>
           <div class="folder-actions">
             <button class="neu-button primary" @click="emit('chooseFolder')">
               <FolderOpen :size="16"/> Browse...
             </button>
-            <button class="neu-button" :disabled="!library.folder" @click="emit('refresh')" title="Pindai ulang">
-              <RefreshCw :size="16"/> Pindai ulang
+            <button class="neu-button" :disabled="!library.folder" @click="emit('refresh')" title="Rescan">
+              <RefreshCw :size="16"/> Rescan
             </button>
           </div>
         </div>
@@ -54,13 +54,13 @@ watch(() => nav.view, (view) => {
       <section class="card neu-card">
         <h2>Import</h2>
         <div class="import-content">
-          <p class="hint" v-if="!library.folder">Pilih folder musik dulu untuk mulai mengimpor.</p>
+          <p class="hint" v-if="!library.folder">Please select a music folder first to start importing.</p>
           <div class="import-row">
             <label class="search-box neu-input" :class="{ disabled: !library.folder }">
-              <input v-model="importStore.url" :disabled="!library.folder || importStore.downloading" placeholder="Paste link YouTube (video atau playlist)" />
+              <input v-model="importStore.url" :disabled="!library.folder || importStore.downloading" placeholder="Paste YouTube link (video or playlist)" />
             </label>
             <button class="neu-button primary" :disabled="!library.folder || importStore.downloading || !importStore.url" @click="startImport">
-              <Download :size="16"/> {{ importStore.downloading ? 'Mengimpor...' : 'Import' }}
+              <Download :size="16"/> {{ importStore.downloading ? 'Importing...' : 'Import' }}
             </button>
           </div>
           <p v-if="importStore.error" class="error">{{ importStore.error }}</p>

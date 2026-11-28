@@ -17,7 +17,7 @@ const nav = useNavStore();
     </label>
     <div class="actions">
       <button class="theme-btn" aria-label="Refresh library" title="Refresh library" @click="emit('refresh')"><RefreshCw :size="18"/></button>
-      <button class="theme-btn settings-btn" :class="{ active: nav.view === 'settings' }" :aria-pressed="nav.view === 'settings'" aria-label="Pengaturan" title="Pengaturan" @click="nav.go('settings')">
+      <button class="theme-btn settings-btn" :class="{ active: nav.view === 'settings' }" :aria-pressed="nav.view === 'settings'" aria-label="Settings" title="Settings" @click="nav.go('settings')">
         <Settings :size="19"/>
         <span v-if="importStore.downloading" class="import-indicator" title="Import berjalan..."></span>
       </button>
