@@ -37,7 +37,25 @@ Semua perubahan signifikan pada project Spyce dicatat di dokumen ini.
 - Sidebar lama (Stacked cards) digantikan Sidebar modern.
 - Hero stats tiles (Tracks, Albums, Artists, Duration) — diganti subtitle di title area.
 
-## [Unreleased] - Perubahan Hari Ini
+## [0.3.7] - 2026-11-28
+
+### Added
+- **Settings Page**: Halaman pengaturan khusus untuk mengelola folder musik dan impor YouTube, lengkap dengan indikator aktivitas import di tombol gear top bar.
+- **Persistent Music Folder**: Folder musik terakhir otomatis tersimpan di `localStorage` dan dimuat ulang saat aplikasi dibuka.
+- **Refresh Library**: Tombol Refresh di top bar untuk memeriksa file lagu atau lirik baru tanpa memilih ulang folder.
+
+### Changed
+- **Bahasa Antarmuka**: Seluruh teks UI diterjemahkan ke Bahasa Inggris.
+- **Top Bar & Sidebar**: 
+  - Tombol Import dan folder pill dipindah dari top bar ke halaman Settings.
+  - Tombol Back/Forward dan folder pill di sidebar dihapus untuk tampilan yang lebih bersih.
+  - Sidebar di-lock pada ukuran 240px agar tidak mengecil saat window mode.
+- **Cover Art**: Disesuaikan ke `object-fit: cover` tanpa batas hitam/padding untuk tampilan album dan Now Playing.
+
+### Fixed
+- **Sidebar Layout**: Memperbaiki masalah sidebar mengecil saat window diubah ukurannya.
+- **Track Table & Popover**: Perbaikan stabilitas tata letak tabel dan dialog edit/playlist.
+- **Build & Dependencies**: Kompilasi sukses untuk Tauri v2, Vue 3, dan Rust backend.
 
 ### Added
 - Audio spectrum visualizer oranye di dalam now-playing bar dengan `AnalyserNode`, ResizeObserver, DPR-aware canvas, smoothing attack/release, dan reduced-motion support.
